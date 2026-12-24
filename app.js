@@ -1,7 +1,17 @@
 let isCelsius = true;
+let localApiKey = '';
+const isLocalDemo = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 
 async function fetchWeather(location) {
-  const apiKey = 'd04ab0f2f3bbc9b4545fcaf293d5b9d5';
+  if (!isLocalDemo) {
+    const error = document.getElementById('error');
+    error.textContent = 'Weather lookup is disabled on hosted builds until a server-side API proxy is configured.';
+    error.style.display = 'block';
+    return;
+  }
+  if (!localApiKey) localApiKey = (window.prompt('Local demo: enter your own restricted OpenWeather API key') || '').trim();
+  if (!localApiKey) return;
+  const apiKey = localApiKey;
   const loading = document.getElementById("loading");
   const error = document.getElementById("error");
   const weatherInfo = document.getElementById("weather-info");
@@ -15,10 +25,11 @@ async function fetchWeather(location) {
   error.style.display = 'none';
 
   try {
-    const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${searchLocation}&appid=${apiKey}&units=metric`);
+    const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(searchLocation)}&appid=${encodeURIComponent(apiKey)}&units=metric`);
     if (!response.ok) throw new Error("Location not found.");
     const data = await response.json();
-    console.log(data);  
+    isCelsius = true;
+    document.getElementById('toggle-btn').textContent = 'Switch to °F';  
 
     document.getElementById("city-name").textContent = data.name;
     document.getElementById("temperature").textContent = `${data.main.temp}°C`;

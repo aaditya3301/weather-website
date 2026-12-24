@@ -1,31 +1,9 @@
-# Weather Website 🌦️
+# Weather Website
 
-A responsive weather website that provides real-time weather updates based on location input. Built with HTML, CSS and JavaScript, this site uses the OpenWeather API to fetch weather details. Dynamic backgrounds change based on weather conditions, enhancing user experience with visual feedback.
+A static HTML, CSS and JavaScript demo for looking up current weather by city through OpenWeather. It displays temperature, humidity, wind and conditions, with a Celsius/Fahrenheit toggle and condition-based backgrounds.
 
-## Features
+## Local use
 
-- **Search Weather by City:** Enter a city name to retrieve current weather data.
-- **Dynamic Backgrounds:** Background images change based on weather conditions (Clear, Clouds, Rain, etc.).
-- **Temperature Unit Toggle:** Switch between Celsius and Fahrenheit with a single button.
-- **Error Handling:** Displays an error message if the city is not found.
+Open `index.html` locally or serve the folder on localhost. Enter your own restricted OpenWeather API key when prompted; it stays in memory for that page session. Never commit a key. Hosted builds intentionally disable lookup until a server-side API proxy is implemented. Revoke or rotate any previously exposed key.
 
-# Usage
-
-Enter a location in the input field and press Get Weather to retrieve weather data.
-Toggle between Celsius and Fahrenheit using the Switch to °F button.
-The website displays temperature, humidity, wind speed, and an icon representing the weather.
-
-# Technologies
-
-HTML5, CSS3, JavaScript
-OpenWeather API
-
-# Future Improvements
-
-**Forecast Feature:** Add a 5-day forecast for a more comprehensive weather overview.
-**Auto Location Detection:** Use geolocation to get the user's current location.
-**Improved UI/UX:** Enhance design for better visual appeal.
-
-# License
-This project is licensed under the MIT License.
-Feel free to make adjustments, and let me know if there’s anything else you’d like to include!
+The GitHub Pages workflow builds the static site; it does not provide a secret store or backend.
